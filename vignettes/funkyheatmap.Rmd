@@ -181,6 +181,27 @@ funky_heatmap(data, column_info = cinfo, column_groups = column_groups, palettes
 
 This is starting to look like a nice visualisation!
 
+## Using a fixed range for scores
+
+Use the same bounds for each plot when you want to compare scores across datasets. For example, map accuracies of 90% and 100% to empty and full bars. Set `scale_column = FALSE` to preserve the scaled values. The example clips scores outside the chosen range to the endpoints.
+
+```{r fixed-score-range, fig.width=5, fig.height=2.5}
+scores <- data.frame(id = c("A", "B", "C"), accuracy = c(0.92, 0.95, 0.98))
+lower <- 0.90
+upper <- 1
+scores$accuracy_scaled <- pmax(0, pmin(1, (scores$accuracy - lower) / (upper - lower)))
+
+columns <- tibble(
+  id = c("id", "accuracy_scaled"),
+  name = c("Model", "Accuracy (90% to 100%)"),
+  geom = c("text", "bar"),
+  legend = FALSE
+)
+funky_heatmap(scores, column_info = columns, scale_column = FALSE)
+```
+
+Normalize any other numeric columns to the 0 to 1 range before plotting them with `scale_column = FALSE`.
+
 ## Customising legends
 
 We can also customise the legends for the different columns.

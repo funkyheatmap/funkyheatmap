@@ -4,6 +4,8 @@
 
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.
 
+* Documented how to plot scores using a fixed range (#78).
+
 # funkyheatmap 0.5.1
 
 ## MINOR CHANGES
