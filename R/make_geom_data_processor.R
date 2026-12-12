@@ -59,18 +59,14 @@ make_geom_data_processor <- function(
         data_sel$size_value <- NA
       }
 
-      labelcolumn_sel <-
-        column_sel %>%
-        filter(!is.na(.data$label))
-
-      if (nrow(labelcolumn_sel) > 0) {
+      if (column_sel$geom == "text" && !is.na(column_sel$label)) {
         label_sel <-
           data %>%
           mutate(row_id = .data$id) %>%
-          select("row_id", !!labelcolumn_sel$label) %>%
+          select("row_id", !!column_sel$label) %>%
           gather("label_column", "label_value", -"row_id") %>%
           left_join(
-            labelcolumn_sel %>% select(label_column = "label", "column_id"),
+            column_sel %>% select(label_column = "label", "column_id"),
             by = "label_column"
           ) %>%
           select(-"label_column")
@@ -118,7 +114,8 @@ make_geom_data_processor <- function(
         )
       }
 
-      dat
+      # Keep the resolved colours when combining columns.
+      dat %>% select(-dplyr::any_of("color_value"))
     })
   }
 }
