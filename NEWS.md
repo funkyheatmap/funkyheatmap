@@ -1,5 +1,9 @@
 # funkyheatmap 0.5.2
 
+## BUG FIXES
+
+* Allow categorical and numeric rectangles to use separate palettes in the same heatmap (#47).
+
 ## MINOR CHANGES
 
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.

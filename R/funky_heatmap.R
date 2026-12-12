@@ -29,6 +29,8 @@
 #'   `"funkyrect"`, `"circle"`, `"rect"`, `"bar"`, `"pie"`, `"text"` or `"image"`.
 #'   For `"text"`, the corresponding column in `data` must be a `character`.
 #'   For `"pie"`, the column must be a list of named numeric vectors.
+#'   For `"rect"`, the column may be numeric or character. Use a named palette
+#'   to assign colors to character values.
 #'   For all other geoms, the column must be a `numeric`.
 #'
 #' * `group` (`character`): The grouping id of each column, must match with

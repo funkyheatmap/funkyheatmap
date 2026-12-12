@@ -63,6 +63,8 @@ be used to generate the \code{name} column.
 \code{"funkyrect"}, \code{"circle"}, \code{"rect"}, \code{"bar"}, \code{"pie"}, \code{"text"} or \code{"image"}.
 For \code{"text"}, the corresponding column in \code{data} must be a \code{character}.
 For \code{"pie"}, the column must be a list of named numeric vectors.
+For \code{"rect"}, the column may be numeric or character. Use a named palette
+to assign colors to character values.
 For all other geoms, the column must be a \code{numeric}.
 \item \code{group} (\code{character}): The grouping id of each column, must match with
 \code{column_groups$group}. If this column is missing or all values are \code{NA},

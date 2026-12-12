@@ -55,3 +55,41 @@ test_that("more complex funky_heatmap works", {
   expect_true(ggplot2::is.ggplot(g))
   ggsave(nullfile(), g, device = "pdf")
 })
+
+test_that("categorical and numeric columns use their own rectangle palettes", {
+  values <- tibble(
+    id = letters[1:4],
+    category = c("A", "B", NA, "A"),
+    score = 0:3,
+    bar = 3:0
+  )
+  columns <- tibble(
+    id = c("category", "score", "bar"),
+    geom = c("rect", "rect", "bar"),
+    palette = c("categories", "scores", "scores")
+  )
+  palettes <- list(
+    categories = c(B = "green", A = "red"),
+    scores = c("blue", "purple", "orange", "yellow")
+  )
+  legends <- list(
+    list(palette = "categories", enabled = FALSE),
+    list(palette = "scores", enabled = FALSE)
+  )
+  plot <- suppressMessages(funky_heatmap(
+    values, column_info = columns, palettes = palettes, legends = legends
+  ))
+
+  rect_layer <- which(vapply(plot$layers, function(layer) {
+    inherits(layer$geom, "GeomRect") && "column_id" %in% names(layer$data)
+  }, logical(1)))
+  expect_length(rect_layer, 1)
+  rectangles <- plot$layers[[rect_layer]]$data
+  fills <- ggplot2::ggplot_build(plot)$data[[rect_layer]]$fill
+  expect_equal(
+    fills[rectangles$column_id == "category"],
+    c("red", "green", "#444444FF", "red")
+  )
+  expect_equal(fills[rectangles$column_id == "score"], palettes$scores)
+  expect_equal(fills[rectangles$column_id == "bar"], rev(palettes$scores))
+})
