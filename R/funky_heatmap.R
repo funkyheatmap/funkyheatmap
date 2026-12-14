@@ -19,7 +19,11 @@
 #'   of the resulting geoms. If `NA`, the `id` column will be used.
 #'
 #' * `id_size` (`character`): A column name in `data` to use for the size
-#'   of the resulting geoms. If `NA`, the `id` column will be used.
+#'   of the resulting geoms. Circles, funky rectangles, bars, and pies use
+#'   the `id` column when `id_size` is `NA`. A `rect` fills its cell when
+#'   `id_size` is `NA`. A numeric size column scales both rectangle
+#'   dimensions around the cell center. With min-max scaling, constant
+#'   observed sizes fill their cells.
 #'
 #' * `name` (`character`): A label for the column. If `NA` or `""`,
 #'   no label will be plotted. If this column is missing, `id` will

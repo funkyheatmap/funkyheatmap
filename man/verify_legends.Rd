@@ -55,7 +55,11 @@ specified.
 \item \code{id_color} (\code{character}): A column name in \code{data} to use for the color
 of the resulting geoms. If \code{NA}, the \code{id} column will be used.
 \item \code{id_size} (\code{character}): A column name in \code{data} to use for the size
-of the resulting geoms. If \code{NA}, the \code{id} column will be used.
+of the resulting geoms. Circles, funky rectangles, bars, and pies use
+the \code{id} column when \code{id_size} is \code{NA}. A \code{rect} fills its cell when
+\code{id_size} is \code{NA}. A numeric size column scales both rectangle
+dimensions around the cell center. With min-max scaling, constant
+observed sizes fill their cells.
 \item \code{name} (\code{character}): A label for the column. If \code{NA} or \code{""},
 no label will be plotted. If this column is missing, \code{id} will
 be used to generate the \code{name} column.

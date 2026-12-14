@@ -2,6 +2,7 @@
 
 ## MINOR CHANGES
 
+* Use `id_size` to scale the width and height of `rect` geometries while preserving their cell centers (#72).
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.
 
 # funkyheatmap 0.5.1

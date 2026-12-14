@@ -92,7 +92,12 @@ make_geom_data_processor <- function(
           dat$color_value <- scale_minmax(dat$color_value)
         }
         if (!is.null(dat$size_value) && is.numeric(dat$size_value) && !all(is.na(dat$size_value))) {
-          dat$size_value <- scale_minmax(dat$size_value)
+          scaled_size <- scale_minmax(dat$size_value)
+          if (column_sel$geom == "rect" && all(is.na(scaled_size))) {
+            # Constant observed sizes fill their cells.
+            scaled_size[is.finite(dat$size_value)] <- 1
+          }
+          dat$size_value <- scaled_size
         }
       }
 
