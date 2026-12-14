@@ -73,7 +73,24 @@ calculate_geom_positions <- function(
   })
 
   # gather rect data
-  rect_data <- geom_data_processor("rect", identity)
+  rect_data <- geom_data_processor("rect", function(dat) {
+    if (all(is.na(dat$column_size))) {
+      return(dat)
+    }
+    assert_that(
+      is.numeric(dat$size_value) || all(is.na(dat$size_value)),
+      msg = "Rectangle 'id_size' must refer to a numeric data column."
+    )
+    margin <- (1 - as.numeric(dat$size_value)) / 2
+    inset_x <- margin * (dat$xmax - dat$xmin)
+    inset_y <- margin * (dat$ymax - dat$ymin)
+    dat %>% mutate(
+      xmin = .data$xmin + inset_x,
+      xmax = .data$xmax - inset_x,
+      ymin = .data$ymin + inset_y,
+      ymax = .data$ymax - inset_y
+    )
+  })
 
   # gather funkyrect data
   funkyrect_data <- geom_data_processor("funkyrect", function(dat) {

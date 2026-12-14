@@ -36,6 +36,46 @@ palettes <- tribble(
   "palette2",           grDevices::colorRampPalette(rev(RColorBrewer::brewer.pal(9, "Reds")[-8:-9]))(101)
 )
 
+test_that("rectangles use id_size to resize around the cell center", {
+  data <- tibble(
+    id = letters[1:4],
+    scaled = c(.2, .4, .6, .8),
+    full = scaled,
+    relative_size = c(.25, .75, 1, NA_real_)
+  )
+  column_info <- tibble(
+    id = c("scaled", "full"),
+    geom = "rect",
+    id_size = c("relative_size", NA_character_)
+  )
+  get_rect_data <- function(plot) {
+    rect_layers <- Filter(function(layer) {
+      inherits(layer$geom, "GeomRect") && "column_id" %in% names(layer$data)
+    }, plot[[1L]]$layers)
+    rect_layers[[1L]]$data
+  }
+  plot <- funky_heatmap(data, column_info = column_info, scale_column = FALSE)
+  rect_data <- get_rect_data(plot)
+
+  sized <- filter(rect_data, .data$column_id == "scaled")
+  full <- filter(rect_data, .data$column_id == "full")
+  expect_equal((sized$xmax - sized$xmin) / (full$xmax - full$xmin), data$relative_size)
+  expect_equal((sized$ymax - sized$ymin) / (full$ymax - full$ymin), data$relative_size)
+  expect_equal((sized$xmin[1:3] + sized$xmax[1:3]) / 2, sized$x[1:3])
+  expect_equal((sized$ymin[1:3] + sized$ymax[1:3]) / 2, sized$y[1:3])
+  expect_identical(sized$colour, full$colour)
+  expect_equal(full$xmax - full$xmin, full$xwidth)
+
+  scaled_data <- get_rect_data(funky_heatmap(data, column_info = column_info))
+  scaled <- filter(scaled_data, .data$column_id == "scaled")
+  expect_equal((scaled$xmax - scaled$xmin) / (full$xmax - full$xmin), c(0, 2 / 3, 1, NA))
+
+  constant_data <- mutate(data, relative_size = c(.5, .5, .5, NA))
+  constant <- get_rect_data(funky_heatmap(constant_data, column_info = column_info))
+  constant <- filter(constant, .data$column_id == "scaled")
+  expect_equal((constant$xmax - constant$xmin) / (full$xmax - full$xmin), c(1, 1, 1, NA))
+})
+
 test_that("simple funky_heatmap works", {
   g <- funky_heatmap(data)
   expect_true(ggplot2::is.ggplot(g))
