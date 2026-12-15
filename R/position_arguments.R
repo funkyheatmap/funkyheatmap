@@ -16,6 +16,7 @@
 #' @param expand_xmax The maximum expansion of the plot in the x direction.
 #' @param expand_ymin The minimum expansion of the plot in the y direction.
 #' @param expand_ymax The maximum expansion of the plot in the y direction.
+#' @param col_label_size Font size of the individual column names in millimetres.
 #'
 #' @return A list of plot positioning parameters.
 #' @export
@@ -33,7 +34,15 @@ position_arguments <- function(
     expand_xmin = 0,
     expand_xmax = 2,
     expand_ymin = 0,
-    expand_ymax = 0) {
+    expand_ymax = 0,
+    col_label_size = 4) {
+  assert_that(
+    is.numeric(col_label_size) && !is.complex(col_label_size),
+    length(col_label_size) == 1,
+    is.finite(col_label_size),
+    col_label_size >= 0,
+    msg = "`col_label_size` must be one finite non-negative number."
+  )
   list(
     row_height = row_height,
     row_space = row_space,
@@ -46,6 +55,7 @@ position_arguments <- function(
     expand_xmin = expand_xmin,
     expand_xmax = expand_xmax,
     expand_ymin = expand_ymin,
-    expand_ymax = expand_ymax
+    expand_ymax = expand_ymax,
+    col_label_size = col_label_size
   )
 }

@@ -1,3 +1,7 @@
+# funkyheatmap (development version)
+
+* Set the font size of individual column labels with `position_arguments(col_label_size = ...)` (#38).
+
 # funkyheatmap 0.5.2
 
 ## MINOR CHANGES
