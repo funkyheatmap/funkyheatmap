@@ -17,6 +17,7 @@ calculate_geom_positions <- function(
   col_bigspace <- position_args[["col_bigspace"]]
   col_annot_offset <- position_args[["col_annot_offset"]]
   col_annot_angle <- position_args[["col_annot_angle"]]
+  col_label_size <- position_args[["col_label_size"]] %||% 4
 
   # DETERMINE ROW POSITIONS
   if (!"group" %in% colnames(row_info) || all(is.na(row_info$group))) {
@@ -317,6 +318,7 @@ calculate_geom_positions <- function(
         size = .5
       )
     )
+    df$label_size <- col_label_size
     text_data <-
       bind_rows(
         text_data,
@@ -326,6 +328,7 @@ calculate_geom_positions <- function(
           ymin = 0,
           ymax = col_annot_offset,
           angle = col_annot_angle,
+          size = .data$label_size,
           vjust = 0,
           hjust = 0,
           label_value = .data$name
