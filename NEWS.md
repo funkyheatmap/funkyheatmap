@@ -1,6 +1,7 @@
 # funkyheatmap 0.5.2
 
 ## MINOR CHANGES
+* Documented how to share a scaling range within each column group (#77).
 
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.
 

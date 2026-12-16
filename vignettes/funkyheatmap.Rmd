@@ -154,6 +154,37 @@ column_groups <- tibble(
 funky_heatmap(data, column_info = cinfo, column_groups = column_groups, palettes = palettes)
 ```
 
+### Sharing a scale within each column group
+
+Columns that measure the same quantity can share one range, even when other groups use different units. Convert the values to proportions of a group-specific upper bound, then use `scale_column = FALSE` to preserve those proportions. In this example, all call counts range from 0 to 200 and all sensitivities range from 0 to 1. A small positive sensitivity keeps a positive circle radius.
+
+```{r shared-column-group-scales}
+scores <- tibble(
+  id = c("Sample A", "Sample B", "Sample C"),
+  calls_a = c(100, 160, 120),
+  calls_b = c(200, 100, 80),
+  sensitivity_a = c(0.90, 0.85, 0.72),
+  sensitivity_b = c(0.05, 0.15, 0.03)
+)
+score_columns <- tibble(
+  id = names(scores),
+  group = c(NA, "Calls", "Calls", "Sensitivity", "Sensitivity"),
+  name = c("Sample", "Calls A", "Calls B", "Sensitivity A", "Sensitivity B"),
+  geom = c("text", "bar", "bar", "circle", "circle"),
+  legend = FALSE
+)
+upper <- c(Calls = 200, Sensitivity = 1)
+scaled_scores <- scores
+for (i in which(!is.na(score_columns$group))) {
+  column <- score_columns$id[i]
+  scaled_scores[[column]] <- scores[[column]] / upper[[score_columns$group[i]]]
+}
+
+funky_heatmap(scaled_scores, column_info = score_columns, scale_column = FALSE)
+```
+
+Choose bounds that suit the data. Use the same bounds across plots when their values need to be comparable. A value equal to the upper bound fills the full width or radius available to its mark.
+
 ## Specifying geoms
 It makes sense for some of the information to be presented in a different way.
 For instance, the number of cylinders and the number of carburetors are discrete values, so it would make sense to display them as 
