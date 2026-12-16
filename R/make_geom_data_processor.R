@@ -48,6 +48,11 @@ make_geom_data_processor <- function(
         mutate(
           column_id = column_sel$column_id
         )
+      lower_column <- column_sel[["id_lower"]]
+      if (!is.null(lower_column) && !is.na(lower_column)) {
+        data_sel$interval_lower <- data[[lower_column]]
+        data_sel$interval_upper <- data[[column_sel$id_upper]]
+      }
       if (!is.na(column_sel$column_color)) {
         data_sel$color_value <- data[[column_sel$column_color]]
       } else {
@@ -83,17 +88,59 @@ make_geom_data_processor <- function(
         left_join(column_sel, by = "column_id") %>%
         left_join(row_sel, by = "row_id")
 
+      # Bar lengths and intervals must use the same scale.
+      use_scale <- scale_column && column_sel$scale
+      has_intervals <- FALSE
+      if ("interval_lower" %in% names(dat)) {
+        assert_that(
+          all(is.na(dat$interval_lower) | is.finite(dat$interval_lower)),
+          all(is.na(dat$interval_upper) | is.finite(dat$interval_upper)),
+          all(is.na(dat$size_value) | is.finite(dat$size_value)),
+          msg = "Bar interval endpoints and sizes must be finite or missing."
+        )
+        assert_that(
+          !any(dat$interval_lower > dat$interval_upper, na.rm = TRUE),
+          msg = "Bar interval lower endpoints must be at most their upper endpoints."
+        )
+        complete_interval <- !is.na(dat$interval_lower) & !is.na(dat$interval_upper) & !is.na(dat$size_value)
+        dat$interval_lower[!complete_interval] <- NA_real_
+        dat$interval_upper[!complete_interval] <- NA_real_
+        has_intervals <- any(complete_interval)
+        if (!use_scale) {
+          assert_that(
+            !any(dat$interval_lower < 0 | dat$interval_upper > 1, na.rm = TRUE),
+            msg = "Unscaled bar interval endpoints must be in [0, 1]."
+          )
+        }
+      }
+
       # scale data, if need be
-      if (scale_column && column_sel$scale) {
+      if (use_scale) {
         if (is.numeric(dat$value)) {
           dat$value <- scale_minmax(dat$value)
         }
         if (!is.null(dat$color_value) && is.numeric(dat$color_value) && !all(is.na(dat$color_value))) {
           dat$color_value <- scale_minmax(dat$color_value)
         }
-        if (!is.null(dat$size_value) && is.numeric(dat$size_value) && !all(is.na(dat$size_value))) {
+        if (!has_intervals && !is.null(dat$size_value) && is.numeric(dat$size_value) && !all(is.na(dat$size_value))) {
           dat$size_value <- scale_minmax(dat$size_value)
         }
+      }
+
+      if (use_scale && has_intervals) {
+        size_columns <- c("size_value", "interval_lower", "interval_upper")
+        limits <- range(unlist(dat[size_columns]), na.rm = TRUE)
+        width <- diff(limits)
+        if (!is.finite(width)) {
+          divisor <- max(abs(limits))
+          dat[size_columns] <- lapply(dat[size_columns], function(value) value / divisor)
+          limits <- limits / divisor
+          width <- diff(limits)
+        }
+        if (width == 0) {
+          width <- 1
+        }
+        dat[size_columns] <- lapply(dat[size_columns], function(value) (value - limits[1]) / width)
       }
 
       # apply function

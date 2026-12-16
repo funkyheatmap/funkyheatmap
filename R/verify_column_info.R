@@ -115,6 +115,29 @@ verify_column_info <- function(column_info, data) {
     TRUE ~ column_info$id
   )
 
+  # checking bar interval columns
+  if (any(c("id_lower", "id_upper") %in% names(column_info))) {
+    column_info <- add_column_if_missing(column_info, id_lower = NA_character_, id_upper = NA_character_)
+    lower <- column_info$id_lower
+    upper <- column_info$id_upper
+    has_interval <- !is.na(lower)
+    assert_that(
+      is.character(lower), is.character(upper),
+      all(has_interval == !is.na(upper)),
+      msg = "Specify both 'id_lower' and 'id_upper' for a bar interval."
+    )
+    assert_that(
+      all(column_info$geom[has_interval] == "bar"),
+      msg = "Interval columns are only supported for the 'bar' geom."
+    )
+    interval_columns <- unique(c(lower[has_interval], upper[has_interval], column_info$id_size[has_interval]))
+    assert_that(
+      all(interval_columns %in% names(data)),
+      all(map_lgl(data[interval_columns], is.numeric)),
+      msg = "Bar interval endpoints and sizes must refer to numeric data columns."
+    )
+  }
+
   # checking group
   if (!column_info %has_name% "group" || all(is.na(column_info$group))) {
     cli_alert_info("Column info did not contain group information, assuming columns are ungrouped.")

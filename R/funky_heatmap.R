@@ -63,6 +63,13 @@
 #' * `draw_outline`: Whether or not to draw bounding guides (only for `geom == "bar"`).
 #'   Default: `TRUE`.
 #'
+#' * `id_lower`, `id_upper` (`character`): Numeric columns in `data` containing
+#'   the bounds of an error bar for `geom = "bar"`. Supply both or leave both
+#'   missing. Rows with a missing estimate or bound omit the error bar. The bar
+#'   sizes and endpoints share a min-max scale when scaling is enabled. Supply
+#'   endpoints in \[0, 1\] when scaling is disabled. Right-aligned bars
+#'   display the interval at the left edge.
+#'
 #' * `options` (`list` or `json`): Any of the options above. Any values in this
 #'   column will be spread across the other columns. This is useful for
 #'   not having to provide a data frame with 1000s of columns.

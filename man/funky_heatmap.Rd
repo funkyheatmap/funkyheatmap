@@ -62,6 +62,12 @@ If so, the width of that column will be inherited.
 \item \code{extension}: The extension of the images (only for \code{geom = "image"}).
 \item \code{draw_outline}: Whether or not to draw bounding guides (only for \code{geom == "bar"}).
 Default: \code{TRUE}.
+\item \code{id_lower}, \code{id_upper} (\code{character}): Numeric columns in \code{data} containing
+the bounds of an error bar for \code{geom = "bar"}. Supply both or leave both
+missing. Rows with a missing estimate or bound omit the error bar. The bar
+sizes and endpoints share a min-max scale when scaling is enabled. Supply
+endpoints in [0, 1] when scaling is disabled. Right-aligned bars
+display the interval at the left edge.
 \item \code{options} (\code{list} or \code{json}): Any of the options above. Any values in this
 column will be spread across the other columns. This is useful for
 not having to provide a data frame with 1000s of columns.
