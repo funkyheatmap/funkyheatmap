@@ -42,6 +42,14 @@ test_that("simple funky_heatmap works", {
   ggsave(nullfile(), g, device = "pdf")
 })
 
+test_that("column widths change the suggested export width", {
+  original <- funky_heatmap(data)
+  wider <- funky_heatmap(data, position_args = position_arguments(col_width = 2))
+
+  expect_gt(wider$width, original$width)
+  expect_equal(wider$height, original$height)
+})
+
 test_that("more complex funky_heatmap works", {
   g <- funky_heatmap(
     data = data,

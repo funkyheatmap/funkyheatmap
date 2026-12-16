@@ -58,6 +58,20 @@ We can plot this data frame without any additional formatting, though it doesn't
 funky_heatmap(data)
 ```
 
+## Adjusting the plot width
+
+Set `col_width` in `position_arguments()` to make all columns wider while keeping their relative widths. Set individual widths with the `width` field in `column_info`. Use `expand_xmin` and `expand_xmax` to add padding outside the columns.
+
+To give the wider columns room in a saved figure, pass the plot's suggested dimensions to `ggsave()`.
+
+```{r wider-heatmap, eval=FALSE}
+wide_plot <- funky_heatmap(
+  data,
+  position_args = position_arguments(col_width = 1.5)
+)
+ggplot2::ggsave("heatmap.pdf", plot = wide_plot, width = wide_plot$width, height = wide_plot$height)
+```
+
 ## Adding column_info
 
 We can add column information to the heatmap by specifying the `column_info` argument. 

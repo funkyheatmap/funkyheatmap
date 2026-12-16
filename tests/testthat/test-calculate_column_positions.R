@@ -39,6 +39,8 @@ test_that("test calculate_column_positions with non-default values", {
   # check spacing
   expect_equal(result$xsep[1:4], c(col_space, col_bigspace, col_space, col_bigspace))
 
-  # Expect negative spacing for overlayed elements
-  expect_equal(result$xsep[[5]], -2)
+  expect_equal(result$xwidth, c(2, 4, 6, 4, 4))
+  expect_equal(result$xsep[[5]], -4)
+  expect_equal(result$xmin[[5]], result$xmin[[4]])
+  expect_equal(result$xmax[[5]], result$xmax[[4]])
 })

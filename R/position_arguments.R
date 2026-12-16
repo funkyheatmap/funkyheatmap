@@ -7,13 +7,14 @@
 #' @param row_height The height of the rows.
 #' @param row_space The space between rows.
 #' @param row_bigspace The large space between row groups.
-#' @param col_width The width of the columns.
+#' @param col_width A multiplier for all column widths. The default of
+#'   `1` retains each column's width.
 #' @param col_space The space between columns.
 #' @param col_bigspace The large space between column groups.
 #' @param col_annot_offset How much the column annotation will be offset by.
 #' @param col_annot_angle The angle of the column annotation labels.
-#' @param expand_xmin The minimum expansion of the plot in the x direction.
-#' @param expand_xmax The maximum expansion of the plot in the x direction.
+#' @param expand_xmin Extra padding to the left of the plot.
+#' @param expand_xmax Extra padding to the right of the plot.
 #' @param expand_ymin The minimum expansion of the plot in the y direction.
 #' @param expand_ymax The maximum expansion of the plot in the y direction.
 #'

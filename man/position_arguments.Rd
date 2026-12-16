@@ -26,7 +26,8 @@ position_arguments(
 
 \item{row_bigspace}{The large space between row groups.}
 
-\item{col_width}{The width of the columns.}
+\item{col_width}{A multiplier for all column widths. The default of
+\code{1} retains each column's width.}
 
 \item{col_space}{The space between columns.}
 
@@ -36,9 +37,9 @@ position_arguments(
 
 \item{col_annot_angle}{The angle of the column annotation labels.}
 
-\item{expand_xmin}{The minimum expansion of the plot in the x direction.}
+\item{expand_xmin}{Extra padding to the left of the plot.}
 
-\item{expand_xmax}{The maximum expansion of the plot in the x direction.}
+\item{expand_xmax}{Extra padding to the right of the plot.}
 
 \item{expand_ymin}{The minimum expansion of the plot in the y direction.}
 

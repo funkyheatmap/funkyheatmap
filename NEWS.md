@@ -3,6 +3,7 @@
 ## MINOR CHANGES
 
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.
+* Apply `position_arguments(col_width = ...)` to column widths and document how to export wider plots (#33).
 
 # funkyheatmap 0.5.1
 
