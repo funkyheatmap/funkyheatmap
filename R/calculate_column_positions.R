@@ -3,6 +3,8 @@ calculate_column_positions <- function(
     col_width,
     col_space,
     col_bigspace) {
+  column_info$width <- column_info$width * (col_width %||% 1)
+
   column_info %>%
     mutate(
       do_spacing = c(FALSE, diff(as.integer(factor(.data$group))) != 0),
