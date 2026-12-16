@@ -102,6 +102,15 @@ compose_ggplot <- function(
 
   }
 
+  if (nrow(geom_positions$bar_interval_data %||% tibble()) > 0) {
+    g <- g + geom_errorbar(
+      aes(y = .data$y, xmin = .data$xmin, xmax = .data$xmax),
+      geom_positions$bar_interval_data,
+      orientation = "y",
+      width = position_args$row_height * .3
+    )
+  }
+
   # PLOT CIRCLES
   if (nrow(geom_positions$circle_data %||% tibble()) > 0) {
     g <- g + ggforce::geom_circle(

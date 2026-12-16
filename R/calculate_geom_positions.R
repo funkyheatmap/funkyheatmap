@@ -92,6 +92,20 @@ calculate_geom_positions <- function(
       )
   })
 
+  bar_interval_data <- NULL
+  if ("interval_lower" %in% names(bar_data)) {
+    bar_interval_data <- bar_data %>%
+      filter(!is.na(.data$interval_lower)) %>%
+      mutate(
+        anchor = .data$x + (.data$hjust - .5) * .data$xwidth,
+        direction = ifelse(.data$hjust == 1, -1, 1 - .data$hjust) * .data$xwidth,
+        lower = .data$anchor + .data$interval_lower * .data$direction,
+        upper = .data$anchor + .data$interval_upper * .data$direction
+      ) %>%
+      transmute(.data$y, xmin = pmin(.data$lower, .data$upper), xmax = pmax(.data$lower, .data$upper))
+    bar_data <- bar_data %>% select(-"interval_lower", -"interval_upper")
+  }
+
   # gather bar guides data
   barguides_data <- geom_data_processor("bar", function(dat) {
     if (!is.null(dat$draw_outline)) {
@@ -376,6 +390,7 @@ calculate_geom_positions <- function(
     column_pos,
     segment_data,
     rect_data,
+    bar_interval_data,
     circle_data,
     funkyrect_data,
     pie_data,

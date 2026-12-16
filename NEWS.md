@@ -4,6 +4,10 @@
 
 * Changed vignette `mtcars` to gradually explain a variety of functionality to customize plots.
 
+## NEW FUNCTIONALITY
+
+* Draw error bars on bar geoms using `id_lower` and `id_upper` (#46).
+
 # funkyheatmap 0.5.1
 
 ## MINOR CHANGES
